@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ seo.meta_title or title }}</title>
+    {% if seo.meta_description %}
+    <meta name="description" content="{{ seo.meta_description }}" />
+    {% endif %}
+    {% if seo.social_image %}
+    <meta property="og:image" content="{{ seo.social_image }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% endif %}
+    <style>
+      /* Design Tokens from figma.md */
+      :root {
+        --color-red-base: #C31C1D;
+        --color-red-dark: #8C1717;
+        --color-gray-900: #1F1F1F;
+        --color-gray-700: #404040;
+        --color-gray-400: #999999;
+        --color-gray-100: #F8F8FA;
+        --color-gray-50: #FFFFFF;
+        --color-outline: #E6E6EB;
+
+        --radius-xs: 6px;
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+
+        --spacing-xs: 8px;
+        --spacing-sm: 12px;
+        --spacing-md: 16px;
+        --spacing-lg: 24px;
+        --spacing-xl: 32px;
+        --spacing-xxl: 48px;
+        --spacing-xxxl: 64px;
+
+        --max-width: 1440px;
+        --content-width: 1312px; /* 1440 - (64 * 2) */
+      }
+
+      /* Reset and Base Styles */
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--color-gray-50);
+      }
+
+      body {
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--color-gray-900);
+      }
+
+      /* Container */
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-xxxl);
+      }
+
+      /* Navigation */
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-xxl);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        text-decoration: none;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--color-red-base);
+        border: 4px solid var(--color-gray-50);
+        box-shadow: 0 0 0 1px var(--color-red-base);
+      }
+
+      .brand-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-gray-900);
+      }
+
+      .nav-items {
+        display: flex;
+        gap: var(--spacing-md);
+        align-items: center;
+      }
+
+      .nav-item {
+        padding: 8px 12px;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--color-gray-700);
+        border: 1px solid transparent;
+        transition: all 0.2s;
+      }
+
+      .nav-item:hover {
+        color: var(--color-gray-900);
+      }
+
+      .nav-item.active {
+        color: var(--color-gray-900);
+        font-weight: 700;
+        border: 1px solid var(--color-gray-900);
+      }
+
+      .nav-item.admin {
+        color: var(--color-red-base);
+        border: 1px solid var(--color-red-base);
+      }
+
+      /* Hero/Carousel */
+      .hero {
+        margin-bottom: var(--spacing-xxl);
+      }
+
+      .carousel {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto var(--spacing-lg) auto;
+        overflow: hidden;
+        border-radius: var(--radius-md);
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+
+      .carousel-item {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 350px;
+        background: var(--color-gray-100);
+        border: 1px solid var(--color-outline);
+        overflow: hidden;
+      }
+
+      .carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .carousel-dots {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--color-outline);
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        padding: 0;
+      }
+
+      .dot:hover {
+        background: var(--color-gray-400);
+      }
+
+      .dot.active {
+        background: var(--color-red-base);
+        transform: scale(1.2);
+      }
+
+      /* Title */
+      .page-title {
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 800;
+        margin: 0 0 var(--spacing-xxl) 0;
+        line-height: 1.2;
+      }
+
+      /* Mission Section */
+      .mission-section {
+        max-width: 900px;
+        margin: 0 auto var(--spacing-xxl) auto;
+        text-align: center;
+      }
+
+      .mission-content {
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .mission-content h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 var(--spacing-md) 0;
+        color: var(--color-gray-900);
+      }
+
+      .mission-content p {
+        font-size: 16px;
+        line-height: 1.625;
+        color: var(--color-gray-700);
+        margin: 0;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: var(--spacing-md);
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        padding: 12px var(--spacing-lg);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        text-align: center;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--color-red-base);
+        color: var(--color-gray-50);
+      }
+
+      .btn-primary:hover {
+        background: var(--color-red-dark);
+      }
+
+      .btn-secondary {
+        background: var(--color-gray-50);
+        color: var(--color-gray-900);
+        border: 1px solid var(--color-outline);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--color-gray-700);
+      }
+
+      /* Find Station Card */
+      .find-station {
+        background: var(--color-gray-100);
+        border: 1px solid var(--color-outline);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-xl) var(--spacing-xxl);
+        display: flex;
+        gap: var(--spacing-xl);
+        align-items: center;
+        margin-bottom: var(--spacing-xxl);
+      }
+
+      .find-station-content {
+        flex: 1;
+      }
+
+      .find-station h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        color: var(--color-gray-900);
+      }
+
+      .find-station p {
+        font-size: 16px;
+        color: var(--color-gray-700);
+        margin: 0;
+      }
+
+      /* Footer */
+      .footer {
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-outline);
+      }
+
+      .footer p {
+        font-size: 12px;
+        color: var(--color-gray-400);
+        margin: 8px 0 0 0;
+        text-align: left;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .container {
+          padding: var(--spacing-xl) var(--spacing-lg);
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .find-station {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          flex-direction: column;
+          gap: var(--spacing-md);
+          align-items: flex-start;
+        }
+
+        .nav-items {
+          flex-wrap: wrap;
+        }
+
+        .carousel-item {
+          height: 250px;
+        }
+
+        .page-title {
+          font-size: 28px;
+        }
+
+        .btn {
+          min-width: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navigation -->
+      <nav class="nav">
+        <a href="/" class="brand">
+          <div class="logo"></div>
+          <span class="brand-text">APFF</span>
+        </a>
+        <div class="nav-items">
+          <a href="/" class="nav-item active">Home</a>
+          <a href="/map/" class="nav-item">Map</a>
+          <a href="/about/" class="nav-item">About</a>
+          <a href="/donate/" class="nav-item">Donate</a>
+          <a href="/connect/" class="nav-item">Connect</a>
+          <a href="/admin/" class="nav-item admin">Admin</a>
+        </div>
+      </nav>
+
+      <!-- Hero Carousel -->
+      {% if carousel_images and carousel_images.length %}
+      <section class="hero">
+        <div class="carousel">
+          <div class="carousel-track" id="carousel-track">
+            {% for img in carousel_images %}
+            <div class="carousel-item">
+              {% if img.image %}
+              <img src="{{ img.image }}" alt="{{ img.alt or 'Carousel image' }}" loading="lazy" />
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+          {% for img in carousel_images %}
+          <button class="dot {% if loop.index0 == 0 %}active{% endif %}" data-index="{{ loop.index0 }}" aria-label="Go to slide {{ loop.index }}"></button>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- Page Title -->
+      <h1 class="page-title">{{ title }}</h1>
+
+      <!-- Mission Section -->
+      {% if mission %}
+      <section class="mission-section">
+        <div class="mission-content">
+          <h2>{{ mission.heading }}</h2>
+          <p>{{ mission.text }}</p>
+        </div>
+        {% if cta_buttons %}
+        <div class="cta-buttons">
+          <a href="{{ cta_buttons.primary_link }}" class="btn btn-primary">{{ cta_buttons.primary_text }}</a>
+          <a href="{{ cta_buttons.secondary_link }}" class="btn btn-secondary">{{ cta_buttons.secondary_text }}</a>
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <!-- Find Station -->
+      {% if find_station %}
+      <section class="find-station">
+        <div class="find-station-content">
+          <h2>{{ find_station.heading }}</h2>
+          <p>{{ find_station.description }}</p>
+        </div>
+        <a href="{{ find_station.button_link }}" class="btn btn-primary">{{ find_station.button_text }}</a>
+      </section>
+      {% endif %}
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; <script>document.write(new Date().getFullYear())</script> {{ title }}. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script>
+      // Carousel functionality
+      (function() {
+        const track = document.getElementById('carousel-track');
+        const dots = document.querySelectorAll('.dot');
+
+        if (!track || dots.length === 0) return;
+
+        let currentIndex = 0;
+        const totalSlides = dots.length;
+
+        function goToSlide(index) {
+          if (index < 0 || index >= totalSlides) return;
+
+          currentIndex = index;
+          const offset = -100 * currentIndex;
+          track.style.transform = `translateX(${offset}%)`;
+
+          // Update active dot
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+          });
+        }
+
+        // Dot click handlers
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            goToSlide(index);
+          });
+        });
+
+        // Auto-advance carousel every 5 seconds
+        let autoplayInterval = setInterval(() => {
+          const nextIndex = (currentIndex + 1) % totalSlides;
+          goToSlide(nextIndex);
+        }, 5000);
+
+        // Pause autoplay on hover
+        const carousel = track.parentElement.parentElement;
+        carousel.addEventListener('mouseenter', () => {
+          clearInterval(autoplayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+          autoplayInterval = setInterval(() => {
+            const nextIndex = (currentIndex + 1) % totalSlides;
+            goToSlide(nextIndex);
+          }, 5000);
+        });
+      })();
+    </script>
+  </body>
+</html>

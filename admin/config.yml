@@ -1,0 +1,123 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets"
+public_folder: "/assets"
+
+publish_mode: editorial_workflow
+
+collections:
+  - label: "Homepage"
+    name: "homepage"
+    delete: false
+    files:
+      - label: "Home Content"
+        name: "home"
+        file: "content/home.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+
+          - label: "Carousel Images"
+            name: "carousel_images"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", required: false }
+
+          - label: "Mission Section"
+            name: "mission"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+
+          - label: "Call to Action Buttons"
+            name: "cta_buttons"
+            widget: "object"
+            fields:
+              - { label: "Primary Button Text", name: "primary_text", widget: "string" }
+              - { label: "Primary Button Link", name: "primary_link", widget: "string" }
+              - { label: "Secondary Button Text", name: "secondary_text", widget: "string" }
+              - { label: "Secondary Button Link", name: "secondary_link", widget: "string" }
+
+          - label: "Find Station Section"
+            name: "find_station"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Button Text", name: "button_text", widget: "string" }
+              - { label: "Button Link", name: "button_link", widget: "string" }
+
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Meta Title", name: "meta_title", widget: "string" }
+              - { label: "Meta Description", name: "meta_description", widget: "text" }
+              - { label: "Social Image", name: "social_image", widget: "image", required: false }
+
+  - label: "Pages"
+    name: "pages"
+    delete: false
+    files:
+      - label: "About Page"
+        name: "about"
+        file: "content/pages/about.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Hero Image", name: "hero_image", widget: "image", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Meta Title", name: "meta_title", widget: "string" }
+              - { label: "Meta Description", name: "meta_description", widget: "text" }
+
+      - label: "Map Page"
+        name: "map"
+        file: "content/pages/map.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Map Embed URL", name: "map_embed", widget: "string", required: false, hint: "Google Maps or other embed URL" }
+          - { label: "Body", name: "body", widget: "markdown" }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Meta Title", name: "meta_title", widget: "string" }
+              - { label: "Meta Description", name: "meta_description", widget: "text" }
+
+      - label: "Donate Page"
+        name: "donate"
+        file: "content/pages/donate.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+          - { label: "Donation URL", name: "donation_url", widget: "string", required: false, hint: "External donation platform URL" }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Meta Title", name: "meta_title", widget: "string" }
+              - { label: "Meta Description", name: "meta_description", widget: "text" }
+
+      - label: "Connect Page"
+        name: "connect"
+        file: "content/pages/connect.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+          - { label: "Contact Email", name: "contact_email", widget: "string", required: false }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Meta Title", name: "meta_title", widget: "string" }
+              - { label: "Meta Description", name: "meta_description", widget: "text" }
